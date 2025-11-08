@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISMAIL HOSSEN</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="mediaqueries.css" />
+
+    <style>
+        /* General Contact Form Styles */
+        .contact-container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            text-align: left;
+        }
+        .contact-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .contact-container input[type="text"],
+        .contact-container input[type="email"],
+        .contact-container input[type="tel"],
+        .contact-container input[type="number"],
+        .contact-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .contact-container input:focus,
+        .contact-container textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.25);
+            outline: none;
+        }
+        .input-error {
+            border-color: #e74c3c !important;
+            box-shadow: 0 0 5px rgba(231,76,60,0.25) !important;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .server-error-message {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: block;
+        }
+        .js-error-message {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 3px;
+            display: none;
+        }
+        .combined-error-box {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            /* Default Hidden so Emoji doesn't show on static HTML load */
+            display: none;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+            transition: opacity 1s ease-out;
+        }
+        .captcha-box {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .captcha-label {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .captcha-box input[type="number"] {
+            width: 80px;
+            text-align: center;
+        }
+        @media (min-width: 400px) {
+            .captcha-label {
+                font-size: 18px;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav id="desktop-nav">
+    <div class="logo">Ismail Hossen</div>
+    <div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<nav id="hamburger-nav">
+    <div class="logo">Ismail Hossen</div>
+    <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="menu-links">
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+            <li><a href="#testimonials" onclick="toggleMenu()">Testimonials</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </div>
+    </div>
+</nav>
+
+<section id="profile">
+    <div class="section__pic-container">
+        <img src="./assets/Ismail.png" alt="Ismail Hossen profile picture" />
+    </div>
+    <div class="section__text">
+        <p class="section__text__p1">Hello, I'm</p>
+        <h1 class="title">Ismail Hossen</h1>
+        <p class="section__text__p2">Aspiring Software Developer</p>
+        <div class="btn-container">
+            <button class="btn btn-color-2" onclick="window.open('./assets/IsmailHossen.pdf')">
+                Download CV
+            </button>
+            <button class="btn btn-color-1" onclick="location.href='./#contact'">
+                Contact Info
+            </button>
+        </div>
+        <div id="socials-container">
+            <a href="https://www.linkedin.com/in/ismail-hossen99/" target="_blank">
+                <img src="./assets/linkedin.png" alt="My LinkedIn profile" class="icon" />
+            </a>
+            <a href="https://github.com/hamzahossainX" target="_blank">
+                <img src="./assets/github.png" alt="My Github profile" class="icon" />
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <p class="section__text__p1">Get To Know More</p>
+    <h1 class="title">About Me</h1>
+
+    <div class="section-container">
+        <div class="about-details-container">
+            <div class="about-containers">
+                <div class="details-container">
+                    <img src="./assets/experience.png" alt="Experience icon" class="icon" />
+                    <h3>Experience</h3>
+                    <p>Worked on 5+ Personal & University Projects</p>
+                </div>
+                <div class="details-container">
+                    <img src="./assets/education.png" alt="Education icon" class="icon" />
+                    <h3>Education</h3>
+                    <p>B.Sc. in CSE (Southeast University)</p>
+                </div>
+            </div>
+
+            <div class="text-container">
+                <p>
+                    Hi, I’m <strong>Ismail Hossen</strong>, a passionate CSE student at Southeast University and an aspiring full-stack developer.
+                    I’m deeply interested in exploring how websites and applications work, building interactive interfaces, and experimenting with modern web technologies.
+                    Over time, I’ve gained hands-on experience with <strong>WordPress, HTML, CSS, JavaScript, and Spring Boot</strong>, and I enjoy applying these skills to personal and university projects.
+                </p>
+
+                <p>
+                    I’m constantly learning new frameworks and best practices to expand my capabilities, focusing on creating <strong>responsive, user-friendly, and functional web applications</strong>.
+                    I also enjoy <strong><span class="highlight">solving problems</span></strong> through logical thinking and efficient coding, turning challenges into workable solutions.
+                </p>
+
+                <p>
+                    I thrive on challenges, enjoy collaborating on projects, and aim to grow into a versatile developer capable of crafting modern web solutions from start to finish.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#experience'" />
+</section>
+
+<section id="experience">
+    <p class="section__text__p1">Explore My</p>
+    <h1 class="title">Experience</h1>
+    <div class="experience-details-container">
+        <div class="about-containers">
+            <div class="details-container">
+                <h2 class="experience-sub-title">Frontend Development</h2>
+                <div class="article-container">
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>HTML</h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>CSS</h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>JAVA FX</h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>JavaScript</h3>
+                            <p>Basic</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>WordPress</h3>
+                            <p>Experienced</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="details-container">
+                <h2 class="experience-sub-title">Backend & Tools</h2>
+                <div class="article-container">
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>Python</h3>
+                            <p>Basic</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>MY SQL </h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>JAVA</h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>Git</h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
+                        <div>
+                            <h3>C++</h3>
+                            <p>Intermediate</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#projects'" />
+</section>
+
+<section id="skill-progress">
+    <p class="section__text__p1">My Skill Levels</p>
+    <h1 class="experience-sub-title">Skill Progress</h1>
+
+    <div class="progress-container">
+        <div class="skill-progress">
+            <h3>HTML</h3>
+            <div class="progress" data-percent="80%">
+                <div class="progress-bar" style="width: 80%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>CSS</h3>
+            <div class="progress" data-percent="75%">
+                <div class="progress-bar" style="width: 75%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>JavaScript</h3>
+            <div class="progress" data-percent="50%">
+                <div class="progress-bar" style="width: 50%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>Java FX</h3>
+            <div class="progress" data-percent="70%">
+                <div class="progress-bar" style="width: 70%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>WordPress</h3>
+            <div class="progress" data-percent="85%">
+                <div class="progress-bar" style="width: 85%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>Python</h3>
+            <div class="progress" data-percent="50%">
+                <div class="progress-bar" style="width: 50%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>MySQL</h3>
+            <div class="progress" data-percent="70%">
+                <div class="progress-bar" style="width: 70%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>JAVA</h3>
+            <div class="progress" data-percent="70%">
+                <div class="progress-bar" style="width: 70%;"></div>
+            </div>
+        </div>
+        <div class="skill-progress">
+            <h3>C++</h3>
+            <div class="progress" data-percent="60%">
+                <div class="progress-bar" style="width: 60%;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <p class="section__text__p1">Browse My Recent</p>
+    <h1 class="title">Projects</h1>
+
+    <div class="projects-container">
+        <div class="project-card large">
+            <img src="assets/project-1.png" alt="AI News Portal" class="project-img" />
+            <div class="project-overlay">
+                <h3>AI News Portal</h3>
+                <p class="project-desc">
+                    A dynamic AI-based news portal that collects the latest updates from popular AI sources.
+                    It features an <strong>AI Image Section</strong> showing trending AI-generated images and
+                    a <strong>Top AI Tools</strong> list with direct links to explore each one.
+                </p>
+                <ul class="project-features">
+                    <li>Real-time AI news aggregation</li>
+                    <li> Image gallery of trending AI art</li>
+                    <li> Quick links to top AI tools (ChatGPT, Gemini, Claude, etc.)</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://hamzahossainx.github.io/Website/" class="btn project-btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                    <a href="https://github.com/hamzahossainX/Website.git" class="btn project-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="assets/project-2.png" alt="Job Portal Project" class="project-img" />
+            <div class="project-overlay">
+                <h3>Job Portal</h3>
+                <p>JavaFX • MySQL • Interactive Job Search</p>
+                <p class="project-description">
+                    A comprehensive Job Portal that connects Job Seekers with recruiters. Features include easy job search, real-time application tracking, interview scheduling, and secure data management. Built with JavaFX and MySQL for a smooth, interactive experience.
+                </p>
+                <br>
+                <div class="project-links">
+                    <a href="https://github.com/hamzahossainX/Job-Portal.git" class="btn project-btn" target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="assets/project-3.png" alt="Andeem Website" class="project-img" />
+            <div class="project-overlay">
+                <h3>Andeem Website</h3>
+                <p>WordPress • E-commerce • Junior Developer</p>
+                <p class="project-description">
+                    Andeem is a fully functional WordPress e-commerce website.
+                    Developed as a Junior Developer, the project includes responsive design, product showcasing,
+                    user-friendly navigation, and easy content management for the admin.
+                </p>
+                <ul class="project-features">
+                    <li>Developed a dynamic e-commerce platform using WordPress</li>
+                    <li>Optimized for responsive viewing on desktops, tablets, and mobiles</li>
+                    <li>Designed interactive product listings and catalog pages</li>
+                    <li>Enhanced user experience with intuitive navigation</li>
+                    <li>Implemented easy content updates through WordPress backend</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://andeem.com/" class="btn project-btn" target="_blank" rel="noopener noreferrer" >Live Demo</a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="assets/project-4.png" alt="Project 4" class="project-img" />
+            <div class="project-overlay">
+                <h3>Portfolio</h3>
+                <p>HTML • CSS</p>
+                <br>
+                <div class="project-links">
+                    <a href="#" class="btn project-btn">Live Demo</a>
+                    <a href="#" class="btn project-btn">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<br>
+
+<section id="testimonials" class="py-24 px-4 sm:px-6 lg:px-8 bg-gray-100">
+    <p class="section__text__p1 text-center mb-2 text-gray-600">What People Say</p>
+    <h1 class="title text-center mb-4 relative">
+        Testimonials
+        <span class="underline-decor"></span>
+    </h1>
+
+    <div class="testimonials-container">
+        <div class="testimonial-card animate">
+            <div class="testimonial-avatar">
+                <img src="assets/Noor-Sir.jpeg" alt="Asaduzzaman Noor">
+            </div>
+            <div class="testimonial-quote">❝</div>
+            <p class="testimonial-text">
+                "Ismail Apni To advanced Java te Retake ."
+            </p>
+            <div class="testimonial-rating">★★★★★</div>
+            <h3 class="testimonial-name">Asaduzzaman Noor</h3>
+            <p class="testimonial-role">Project Supervisor</p>
+        </div>
+        <div class="testimonial-card animate">
+            <div class="testimonial-avatar">
+                <img src="assets/Adil-bhai.jpeg" alt="Adil Ahmed">
+            </div>
+            <div class="testimonial-quote">❝</div>
+            <p class="testimonial-text highlight-text text-center mb-6 text-indigo-600 font-semibold">
+                "Ismail has shown exceptional skills and dedication while working on the projects I supervised. His ability to understand requirements quickly, implement solutions efficiently, and maintain high-quality standards truly impressed me."
+            </p>
+            <div class="testimonial-rating">★★★★★</div>
+            <h3 class="testimonial-name">Adil Ahmed</h3>
+            <p class="testimonial-role">Mentor</p>
+        </div>
+        <div class="testimonial-card animate">
+            <div class="testimonial-avatar">
+                <img src="assets/samir.jpeg" alt="Kazi Azmainur Rahman">
+            </div>
+            <div class="testimonial-quote">❝</div>
+            <p class="testimonial-text highlight-text text-center mb-6 text-indigo-600 font-semibold">
+                "I highly recommend my CSE batchmate, Ismail Hossain. He is hardworking, persistent, and brings a great sense of humor to the team. His dedication and teamwork make him a pleasure to work with."
+            </p>
+            <div class="testimonial-rating">★★★★★</div>
+            <h3 class="testimonial-name">Kazi Azmainur Rahman</h3>
+            <p class="testimonial-role">Teammate</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <p class="section__text__p1">Get in Touch</p>
+    <h1 class="title">Contact Me</h1>
+
+    <div class="contact-info-upper-container">
+        <div class="contact-info-container">
+            <img src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
+            <p>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ismail.hossen.work@gmail.com&su=Hello%20Ismail&body=Hi%20Ismail,%0A%0AI%20want%20to%20talk%20about%20your%20project.%0A%0AThanks!" target="_blank" rel="noopener">
+                    ismail.hossen.work@gmail.com
+                </a>
+            </p>
+        </div>
+        <div class="contact-info-container">
+            <img src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon" />
+            <p>
+                <a href="https://www.linkedin.com/in/ismail-hossen99/" target="_blank" rel="noopener">
+                    LinkedIn
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <div class="contact-container">
+        <h2>Send Me a Message</h2>
+
+        <div th:if="${success_message}" class="success-message">
+             <span th:text="${success_message}"></span>
+        </div>
+
+        <div th:if="${error_general}" class="combined-error-box" th:style="'display: block;'">
+             <span th:text="${error_general}"></span>
+        </div>
+
+        <form id="contact-form" action="/submit-contact" method="post" novalidate>
+            <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" th:value="${name}" placeholder="Enter your name" />
+                <span th:if="${error_name}" th:text="${error_name}" class="server-error-message"></span>
+                <span id="name-error" class="js-error-message">Name is required.</span>
+            </div>
+
+            <div th:if="${error_contact}" class="combined-error-box" th:style="'display: block;'">
+                <span th:text="${error_contact}"></span>
+            </div>
+            <span id="contact-error" class="js-error-message" style="display:none; text-align: center; margin-bottom: 15px; font-weight: bold;"></span>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" th:value="${email}" placeholder="john@example.com" />
+                <span id="email-error" class="js-error-message">A valid email or phone is required.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" th:value="${phone}" placeholder="+8801xxxxxxxxx" />
+                <span id="phone-error" class="js-error-message">A valid email or phone is required.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="5" placeholder="How can I help you?" th:text="${message}"></textarea>
+                <span th:if="${error_message}" th:text="${error_message}" class="server-error-message"></span>
+                <span id="message-error" class="js-error-message">Message is required.</span>
+            </div>
+
+            <div class="form-group captcha-box">
+                <span class="captcha-label">
+                    Prove you are human:
+                    <b><span th:text="${num1}">0</span> + <span th:text="${num2}">0</span> = ?</b>
+                </span>
+                <input type="number" id="captcha" name="captcha" placeholder="Sum" />
+            </div>
+            <span th:if="${error_captcha}" th:text="${error_captcha}" class="server-error-message" style="margin-bottom: 15px; text-align: center; display:block;"></span>
+            <span id="captcha-error" class="js-error-message" style="margin-bottom: 15px; text-align: center; display:block;">Captcha answer is required.</span>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <nav>
+        <div class="nav-links-container">
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <p>Copyright &#169; 2025 Ismail Hossen. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        var successMsg = document.querySelector('.success-message');
+        var errorMsg = document.querySelector('.server-error-message');
+        var combinedError = document.querySelector('.combined-error-box');
+
+
+        if (successMsg || (combinedError && combinedError.style.display !== 'none') || document.querySelector('.server-error-message')) {
+
+            setTimeout(function() {
+                window.location.hash = 'contact';
+            }, 100);
+        }
+
+
+        if (successMsg) {
+            setTimeout(function() {
+                successMsg.style.opacity = "0";
+                setTimeout(function() {
+                    successMsg.style.display = "none";
+                }, 1000);
+            }, 5000);
+        }
+
+
+        var form = document.getElementById("contact-form");
+        if (form) {
+            var nameInput = document.getElementById("name");
+            var emailInput = document.getElementById("email");
+            var phoneInput = document.getElementById("phone");
+            var messageInput = document.getElementById("message");
+            var captchaInput = document.getElementById("captcha");
+
+            var nameError = document.getElementById("name-error");
+            var emailError = document.getElementById("email-error");
+            var phoneError = document.getElementById("phone-error");
+            var messageError = document.getElementById("message-error");
+            var captchaError = document.getElementById("captcha-error");
+            var combinedContactError = document.getElementById("contact-error");
+
+            function showError(inputElement, errorElement) {
+                inputElement.classList.add('input-error');
+                errorElement.style.display = 'block';
+            }
+
+            function hideError(inputElement, errorElement) {
+                inputElement.classList.remove('input-error');
+                errorElement.style.display = 'none';
+            }
+
+            form.addEventListener("submit", function(event) {
+                var isValid = true;
+                hideError(nameInput, nameError);
+                hideError(emailInput, emailError);
+                hideError(phoneInput, phoneError);
+                hideError(messageInput, messageError);
+                hideError(captchaInput, captchaError);
+                combinedContactError.style.display = 'none';
+
+                if (nameInput.value.trim() === "") { showError(nameInput, nameError); isValid = false; }
+                if (messageInput.value.trim() === "") { showError(messageInput, messageError); isValid = false; }
+                if (captchaInput.value.trim() === "") { showError(captchaInput, captchaError); isValid = false; }
+                if (emailInput.value.trim() === "" && phoneInput.value.trim() === "") {
+                    showError(emailInput, emailError);
+                    showError(phoneInput, phoneError);
+                    combinedContactError.innerText = " Phone or email, any one of the fields is required.";
+                    combinedContactError.style.display = 'block';
+                    isValid = false;
+                }
+
+                if (!isValid) { event.preventDefault(); }
+            });
+
+            nameInput.addEventListener('input', function() { hideError(nameInput, nameError); });
+            messageInput.addEventListener('input', function() { hideError(messageInput, messageError); });
+            captchaInput.addEventListener('input', function() { hideError(captchaInput, captchaError); });
+
+            function hideCombinedContactError() {
+                if (emailInput.value.trim() !== "" || phoneInput.value.trim() !== "") {
+                    hideError(emailInput, emailError);
+                    hideError(phoneInput, phoneError);
+                    combinedContactError.style.display = 'none';
+                }
+            }
+            emailInput.addEventListener('input', hideCombinedContactError);
+            phoneInput.addEventListener('input', hideCombinedContactError);
+        }
+    });
+</script>
+</body>
+</html>
